@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>下班这一杯 · 朋友小酒馆</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="bar-shell">
+    <header class="bar-header">
+      <div class="bar-brand">
+        <span class="bar-eyebrow">LATE NIGHT BAR · 陪朋友喝一杯</span>
+        <h1>下班这一杯</h1>
+      </div>
+      <div class="bar-meta">
+        <span class="cheers-counter">本次完成 <strong id="cheers-count">0</strong> 杯</span>
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" title="切换音效">
+          🔊 音效开
+        </button>
+      </div>
+    </header>
+
+    <section class="step-tracker" aria-label="步骤进度">
+      <div class="step-pill is-active" data-step="1" aria-current="step"><span>1</span> 选酒开瓶</div>
+      <div class="step-line"></div>
+      <div class="step-pill" data-step="2"><span>2</span> 倒一小杯</div>
+      <div class="step-line"></div>
+      <div class="step-pill" data-step="3"><span>3</span> 举杯轻碰</div>
+      <div class="step-line"></div>
+      <div class="step-pill" data-step="4"><span>4</span> 递杯品尝</div>
+    </section>
+
+    <section class="beer-menu" id="beer-menu" aria-label="选择啤酒">
+      <p class="menu-hint">给朋友挑一款 <span>可左右滑动选酒</span></p>
+      <div class="beer-menu-grid" id="beer-menu-grid"></div>
+    </section>
+
+    <section class="pov-stage" id="pov-stage" aria-label="互动吧台" aria-describedby="interaction-hint">
+      <p class="stage-hint" id="interaction-hint">点击开瓶器，再点击瓶盖；也可以使用下方按钮。</p>
+      <div class="bar-backdrop" aria-hidden="true">
+        <div class="bokeh b1"></div>
+        <div class="bokeh b2"></div>
+        <div class="bokeh b3"></div>
+        <div class="bar-shelf-glow"></div>
+      </div>
+
+      <!-- 对面朋友递来的酒杯 -->
+      <div class="friend-hand-wrap" id="friend-mug">
+        <div class="clink-target-ring" id="clink-target" aria-hidden="true"></div>
+        <div class="mug-wrap mug-friend">
+          <div class="mug-glass" id="friend-glass">
+            <div class="beer-liquid is-full" id="friend-liquid">
+              <div class="beer-foam"></div>
+            </div>
+            <div class="mug-shine"></div>
+          </div>
+          <div class="mug-handle"></div>
+        </div>
+      </div>
+
+      <!-- 陪你下班的卡通小伙伴 -->
+      <div class="cartoon-drinker" id="cartoon-drinker" aria-hidden="true">
+        <div class="drinker-bubble" id="drinker-bubble">来一口！</div>
+        <div class="drinker-avatar">
+          <svg viewBox="0 0 140 150" class="drinker-svg" aria-label="卡通饮酒人物">
+            <path d="M26 62 C24 26, 52 12, 72 14 C98 12, 118 30, 114 62 C108 42, 92 34, 70 36 C48 34, 34 42, 26 62 Z" fill="#1f2937"/>
+            <circle cx="24" cy="78" r="10" fill="#fbd3b6"/>
+            <circle cx="116" cy="78" r="10" fill="#fbd3b6"/>
+            <ellipse cx="70" cy="78" rx="44" ry="48" fill="#fde0c8"/>
+            <ellipse cx="42" cy="88" rx="9" ry="5" fill="#fb7185" class="drinker-blush"/>
+            <ellipse cx="98" cy="88" rx="9" ry="5" fill="#fb7185" class="drinker-blush"/>
+            <rect x="37" y="61" width="26" height="19" rx="6" fill="none" stroke="#374151" stroke-width="3"/>
+            <rect x="77" y="61" width="26" height="19" rx="6" fill="none" stroke="#374151" stroke-width="3"/>
+            <line x1="63" y1="70" x2="77" y2="70" stroke="#374151" stroke-width="3"/>
+            <g class="eyes-normal">
+              <circle cx="50" cy="71" r="4" fill="#111827"/>
+              <circle cx="90" cy="71" r="4" fill="#111827"/>
+              <circle cx="51.5" cy="69.5" r="1.4" fill="#fff"/>
+              <circle cx="91.5" cy="69.5" r="1.4" fill="#fff"/>
+            </g>
+            <g class="eyes-happy">
+              <path d="M43 72 Q50 64 57 72" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+              <path d="M83 72 Q90 64 97 72" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path d="M58 100 Q70 108 82 100" fill="none" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round" class="mouth-idle"/>
+            <ellipse cx="70" cy="103" rx="11" ry="12" fill="#7c2d12" class="mouth-open"/>
+            <path d="M55 98 Q70 116 85 98 Z" fill="#ef4444" stroke="#7c2d12" stroke-width="2.5" class="mouth-happy"/>
+            <path d="M54 94 Q62 90 70 94 Q78 90 86 94 Q80 99 70 97 Q60 99 54 94 Z" fill="#fffbeb" class="foam-mustache"/>
+          </svg>
+          <div class="mouth-target-ring" id="mouth-target" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="cheers-burst" id="cheers-burst" aria-hidden="true">
+        <span>✨</span><span>🍻</span><span>✨</span>
+      </div>
+
+      <div class="pov-table">
+        <div class="table-coaster" aria-hidden="true">GGAN BAR</div>
+      </div>
+
+      <canvas class="pour-canvas" id="pour-canvas" aria-hidden="true"></canvas>
+
+      <!-- 啤酒瓶 -->
+      <div class="bottle-wrap" id="bottle-wrap" role="button" tabindex="0" aria-label="啤酒瓶，按回车开瓶" aria-describedby="interaction-hint">
+        <div class="cap-target-ring" id="cap-target" aria-hidden="true"></div>
+        <div class="bottle-mist" id="bottle-mist" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="bottle-cap" id="bottle-cap" aria-hidden="true"></div>
+        <div class="bottle-body">
+          <div class="bottle-neck"></div>
+          <div class="bottle-shoulder"></div>
+          <div class="bottle-glass">
+            <div class="bottle-label">
+              <span class="label-brand" id="label-brand">GOOSE</span>
+              <span class="label-style" id="label-style">IPA</span>
+              <span class="label-abv" id="label-abv">5.9% ABV</span>
+            </div>
+            <div class="bottle-shine"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 你的扎啤杯 -->
+      <div class="mug-wrap mug-player" id="mug-player" role="button" tabindex="-1" aria-label="酒杯" aria-disabled="true" aria-describedby="interaction-hint">
+        <div class="mug-rim-guide" id="mug-rim-guide" aria-hidden="true"></div>
+        <div class="mug-glass" id="player-glass">
+          <div class="beer-liquid" id="beer-liquid">
+            <div class="beer-foam" id="beer-foam"></div>
+            <div class="beer-bubbles" id="beer-bubbles" aria-hidden="true"></div>
+          </div>
+          <div class="mug-shine"></div>
+        </div>
+        <div class="mug-handle"></div>
+      </div>
+
+      <!-- 手持开瓶器（初始停在左下角，点击拿起后才跟随鼠标） -->
+      <div class="opener-tool" id="opener-tool" role="button" tabindex="0" aria-label="开瓶器（点击拿起）">
+        <div class="opener-head">
+          <div class="opener-hole"></div>
+        </div>
+        <div class="opener-neck"></div>
+        <div class="opener-handle"></div>
+      </div>
+    </section>
+
+    <section class="bar-controls">
+      <p class="status-text" id="status-text" role="status" aria-live="polite" aria-atomic="true">给朋友选一款酒，再拿起开瓶器。</p>
+      <div class="control-meta">
+        <div class="progress-readout" id="bottle-readout" hidden>
+          <span>瓶内余量</span>
+          <strong id="bottle-percent">500 ml</strong>
+        </div>
+        <div class="progress-readout" id="pour-readout" hidden>
+          <span id="readout-label">酒杯容量</span>
+          <strong id="pour-percent">0 ml / 350 ml</strong>
+        </div>
+        <div class="progress-readout spill-readout" id="spill-readout" hidden>
+          <span>洒在吧台</span>
+          <strong id="spill-count">0 ml</strong>
+        </div>
+      </div>
+      <div class="control-actions">
+        <button type="button" class="action-btn is-primary" id="btn-assist">开瓶</button>
+        <button type="button" class="action-btn is-primary" id="btn-to-cheers" hidden>🍻 就喝这杯，去碰杯</button>
+        <button type="button" class="action-btn is-ghost" id="btn-reset">重新开始</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
